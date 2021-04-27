@@ -40,3 +40,32 @@ I mentioned this a bit already. Unfortunately, MADmin lacks a few features that 
 - Only mon routes can be edited on the map. So if you want an optimized raid route, it's best to create a temp mon route, edit that and copy it into a raid area
 - Of course, you can enable Spawnpoints, Stops and Gyms. Cellupdates also show whether or not a worker saw a nearby_cell mon in them before.
 
+# Route editing
+
+faster_routes readme has some info about editing routes already, that can be applied to other routes as well:
+
+- MAD-calculated routes can usually be optimized by 20-40%. (which is huge)
+- ALWAYS edit your routes manually. This takes some time and focus but is 100% worth it. There's no algorithm that does a routecalc better than a human
+- I scan for more than 2 years now. I don't care about common 100% trash anymore, so I try to optimize for Unown and 100% relevant mons. Everything I write here follows the same goal. 
+
+## Mon routes
+
+For optimizing mon routes I recommend the following workflow:
+- Use eventwatcher and use madmin to delete old spawnpoints. If you've not been using eventwatcher for the past ~year, delete all spawns and re-init. Whn running a new init, be generous with your fence and cover way more than what you intend to scan
+- Use this repo. Readme should have everything you need
+- When the route is in madmin, set the mon visual radius to 67, show DEFAULT spawnpoints and edit it. Make sure that you minimize overlap by deleting useless positions and covering them with nearby positions.
+- You're also safe to ignore any geofence boundaries you previously set. Just try to cover as many spawnpoints as possible, even if they're slightly outside of your fence. If you see big clusters way outside of your fence, why not also use 1-2 positions to cover these?
+- You should try and aim for 30-40 routepoints per device for great DSTs. Up to 60 is also fine. Not more than 70-80.
+
+## Raid routes
+
+Probably overlooked by many, but with nearby mons, raid routes are great to cover huge areas. I had a 47-point MAD-calculated route that I got down to 35 points with manual editing. It covers around 100km² and gets me about 5000-6000 non-iv mons per hour, just as a side-product. Again, that's 5k mons/hour with 35 routepoints.
+
+Here's the workflow I used:
+- Enable Cellupdates, Stops, Gyms in MADmin. Set Mon visual route to 510m (maybe less or more for you)
+- Create a mon area there
+- Go to MADmin and build the raid route from ground up. It was just 35 points for me, so pretty easy. I was able to place the positions so they can also cover cluster spawns and/or good amount of cells sending nearby_cell mons. I was also able to cover most Stops, maybe even more than what MAD did with 12 addition positions.
+- When you're done, you can copy the coordinates from the area settings. You can then use Tabbomat's script to let the area run through ortools, but I copied it straight to the raid area.
+
+## Nearby_cell routes
+
