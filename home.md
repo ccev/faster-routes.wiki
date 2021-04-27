@@ -25,7 +25,7 @@ I divide nearby_pokemon in 2 categories: nearby_stop and nearby_wild.
 
 Everything else is contained in the ~500m range. I know that this might be confusing at first, so here's a little graphic that might help:
 
-![](https://media.discordapp.net/attachments/523253670700122144/836592496506961941/unknown.png?width=749&height=748)
+![](https://media.discordapp.net/attachments/523253670700122144/836600933814894622/unknown.png?width=749&height=748)
 
 ## A note on ranges
 
@@ -47,6 +47,7 @@ faster_routes readme has some info about editing routes already, that can be app
 - MAD-calculated routes can usually be optimized by 20-40%. (which is huge)
 - ALWAYS edit your routes manually. This takes some time and focus but is 100% worth it. There's no algorithm that does a routecalc better than a human
 - I scan for more than 2 years now. I don't care about common 100% trash anymore, so I try to optimize for Unown and 100% relevant mons. Everything I write here follows the same goal. 
+- When editing a route, make sure to enable other nearby route so you don't accidently cover duplicate areas
 
 ## Mon routes
 
@@ -57,15 +58,30 @@ For optimizing mon routes I recommend the following workflow:
 - You're also safe to ignore any geofence boundaries you previously set. Just try to cover as many spawnpoints as possible, even if they're slightly outside of your fence. If you see big clusters way outside of your fence, why not also use 1-2 positions to cover these?
 - You should try and aim for 30-40 routepoints per device for great DSTs. Up to 60 is also fine. Not more than 70-80.
 
-## Raid routes
+## Raid routes (or nearby routes for urban areas)
 
 Probably overlooked by many, but with nearby mons, raid routes are great to cover huge areas. I had a 47-point MAD-calculated route that I got down to 35 points with manual editing. It covers around 100km² and gets me about 5000-6000 non-iv mons per hour, just as a side-product. Again, that's 5k mons/hour with 35 routepoints.
 
 Here's the workflow I used:
+- You don't really need a spawnpoint init here. After a while, It should have already seen all needed spawnpoints itself
 - Enable Cellupdates, Stops, Gyms in MADmin. Set Mon visual route to 510m (maybe less or more for you)
 - Create a mon area there
 - Go to MADmin and build the raid route from ground up. It was just 35 points for me, so pretty easy. I was able to place the positions so they can also cover cluster spawns and/or good amount of cells sending nearby_cell mons. I was also able to cover most Stops, maybe even more than what MAD did with 12 addition positions.
 - When you're done, you can copy the coordinates from the area settings. You can then use Tabbomat's script to let the area run through ortools, but I copied it straight to the raid area.
+- After a few days, you might want to run a quick spawnpoint init for covered nearby_cell cells, so iv_mitm work well with them.
 
-## Nearby_cell routes
+## Nearby routes (for rural areas)
 
+I don't really recommend optimizing routes for nearby mons, but personally, they're good for me. I have a surplus of devices and live in a rural area. So this allows me to cover a huge area near me. I'm not 100% sure how many mons it gets me, but it's only a couple hundred per hour, maybe like 300-500.
+
+Nearby optimized routes are very unique per area. Depending on your setup and priorities, you will have to think of good route setups yourself. My workflow looked like this:
+- I didn't want to run a spawnpoint init for the huge area, so What I first did was place a route so that it covers all L15 cell with possible spawns in them (with a 180m, nearby_cell range)
+- Then I enabled Cellupdates, Stops and DEFAULT Spawns and set the Mon visual radius to 180m
+- I drew a route in a way where it covers all cells with nearby_cell mons in them. I sometimes changed the visual radius to 70m or 510m to optimize IV scans and nearby_stop scans.
+- Within this area, I had one small "resort"/tourist attraction. It has a good amount of Stops and Spawns. So I first placed a few positions so that it covers as many stops and nearby_cells as possible and then used a few extra positions to roughly cover some bigger clusters.
+
+![](https://media.discordapp.net/attachments/523253670700122144/836604608859602974/unknown.png?width=1325&height=748)
+(the worker begins from the south-west, visual radius is 70m). Most stops and spawns are along the coast, so I placed some positions on land to cover all stops and nearby_cells and then put some extra locations along the coast.
+
+![](https://media.discordapp.net/attachments/523253670700122144/836606227156828180/unknown.png?width=915&height=748)
+This is an area with just a few stops. I cover as many nearby_cells with 180m as possible
