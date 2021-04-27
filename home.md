@@ -1,16 +1,32 @@
 # Improving your MAD routes: A quick write up
 
+Spent the past 2 years improving your scanning setup, buying new atvs, building new racks and upgrading your servers. And now that everything *just works* you're bored and looking for new stuff to improve? Well, look no further 😎
+
+In this page I'm trying my best to organize all my knowledge about how scanning works and how to improve it, with the focus on optimizing your routes. It might sound overwhelming at first, but it's actually not that complicated. With the help of [faster-routes script](https://github.com/ccev/faster-routes) you should easily be able to shave off 30% off your Pokemon routes!
+
+## 0. Enable do_nearby_scans in your MAD config
+
+Right now, I have my open MAD PR#1120 that adds more ways to collect Pokemon data. If you're reading this and are coming from the future, you can just enable the `do_nearby_scans` flag. If you're from the present; The PR should be merged soon, so can just wait for that.
+
+I highly recommend using redis cache with nearby scanning.
+
+Either way, make sure to read the [PR description](https://github.com/Map-A-Droid/MAD/pull/1120) before continuing here. It goes into much detail about the different types of Pokemon.
+
+Everything here is written assuming these changes are active for you.
+
 ## 1. Understanding Pogo mechanics
 
-Most stuff we're scanning is based on GMOs (GetMapObjects). GMOs contain so much valuable data that it's easier to list what we map that's not based on them: Quests and IV Mons. Everything else comes from GMOs: Stops, Gyms, Wild/Nearby/lure mons, spawnpoints, raids, you name it.
+Most stuff we're scanning is based on GMOs (GetMapObjects). GMOs contain so much valuable data and are usually sent every 5 seconds. They contain a list of Level 15 S2 Cells, with each cell containing info about:
+- **wild_pokemon**: Mons within 70m of your location. No IVs, but correct locations and spawnpoint IDs
+- **nearby_pokemon**: Mons in a larger range. No IVs, correct location or spawnpoint IDs
+- **forts**: Gyms, Stops and everything that comes with them: Invasions, Raids, Lures, etc.
 
-GMOs are usually sent every 5 seconds. They contain a list of Level 15 S2 Cells, with each cell containing info about wild_pokemon, nearby_pokemon and forts. (also some more fields but they're useless)
 
 ![](https://media.discordapp.net/attachments/523253670700122144/836589347444228106/unknown.png)
 
 What you see in this picture is MADmin with Cellupdates enabled and a Mon route. In the settings I set the Mon visual radius to 510m. A green cell means that a recent GMO contained that cell.
 
-A GMO will always contain all cells that are within ~500m of your position. However, far away cells might not always come with all data. Exceptions:
+A GMO will always contain all cells that are within ~500m of your position. However, far away cells might not always come with all data. Data that is affected by other limits:
 
 ### wild_pokemon
 
@@ -20,25 +36,25 @@ A GMO will always contain all cells that are within ~500m of your position. Howe
 ### nearby_pokemon
 
 I divide nearby_pokemon in 2 categories: nearby_stop and nearby_wild.
-- nearby_stop mons are sent within ~50m of a Pokestop. This is true for all Pokestops that ar contained in the GMO
-- nearby_cell mons are sent if 2 conditions are met: That L15 cell is within 180m of your location AND there's not enough nearby_stop mons in them. I'm not sure about the nearby_stop limit, but I've seen cells with 2 stops sending nearby_cell mons. But I also saw some cells with 1 Stop in them not sending nearby_cell mons, because that stop had a huge spawn cluster near it.
+- If any Pokestop contained in the GMO has a Pokemon within ~50m of it, it's sent as a nearby_stop mon.
+- nearby_cell mons are sent if 2 conditions are met: That L15 cell is within 180m of your location AND there's not enough nearby_stop mons in that cell. I'm not sure about the nearby_stop limit, but I've seen cells with 2 stops sending nearby_cell mons, while cells with 1 stop didn't send any because of big cluster spawns near that stop.
 
-Everything else is contained in the ~500m range. I know that this might be confusing at first, so here's a little graphic that might help:
+Forts are sent within ~500m of your location. Below you can see a picture that visualized the different ranges.
 
-![](https://media.discordapp.net/attachments/523253670700122144/836600933814894622/unknown.png?width=749&height=748)
+![](https://media.discordapp.net/attachments/523253670700122144/836713127260454968/unknown.png?width=749&height=748)
 
 ## A note on ranges
 
-Ranges WILL vary. MAD is likely using values that are smaller than what's correct for your locations. For example, the range I'm seeing cells in is around 510-520 meters, while MAD is using 490m to calculate raid_mitm routes. It's pretty easy to find out your correct range for all cells by looking at MADmin, but for wild_mons and nearby_wild mons there's no good way to find out the correct ranges. Go look into it if you want to have perfectly optimized routes, but using 67m and ~175m should be good for most cases.
+Ranges WILL vary per location. MAD is using using hardcoded values that work everywhere in the worls, but are probably lower than what would be correct for you. For example, the range I'm seeing cells in is around 510-520 meters, while MAD is using 490m to calculate raid_mitm routes. It's pretty easy to find out your correct range for all cells by looking at MADmin, but for wild_mons and nearby_wild mons there's no good way to find out the correct values. Go look into it if you want to have perfectly optimized routes, but using MAD's default 67m and ~175m should be good for most cases.
 
 # MADmin tools
 
-I mentioned this a bit already. Unfortunately, MADmin lacks a few features that would be cool for route editing, but there's some workarounds:
+Unfortunately, MADmin is lacking a few features that would be cool for route optimizing, but there's some workarounds:
 
 - In the settings (gear icon) you can define a custom visual radius for mon routes
-- Enable Cellupdates to view Level 15 cells (If they don't show for a certain area, send a worker there and they should be updated)
-- Only mon routes can be edited on the map. So if you want an optimized raid route, it's best to create a temp mon route, edit that and copy it into a raid area
-- Of course, you can enable Spawnpoints, Stops and Gyms. Cellupdates also show whether or not a worker saw a nearby_cell mon in them before.
+- Enable Cellupdates to view Level 15 cells (If they don't show for a certain area, send a worker there and they should get updated)
+- Only mon routes can be edited on the map. So if you want an optimized raid route, it's best to create a temp mon route, edit that and copy the coordinates into a raid area
+- Of course you can enable Spawnpoints, Stops and Gyms when editing your routes. Cellupdates also show whether or not a worker saw a nearby_cell mon in them before.
 
 # Route editing
 
@@ -46,15 +62,17 @@ faster_routes readme has some info about editing routes already, that can be app
 
 - MAD-calculated routes can usually be optimized by 20-40%. (which is huge)
 - ALWAYS edit your routes manually. This takes some time and focus but is 100% worth it. There's no algorithm that does a routecalc better than a human
-- I scan for more than 2 years now. I don't care about common 100% trash anymore, so I try to optimize for Unown and 100% relevant mons. Everything I write here follows the same goal. 
-- When editing a route, make sure to enable other nearby route so you don't accidently cover duplicate areas
+- Everything I write here is based on my personal goals with mapping: Scanning Unown and 100%IV relevant mons. I don't care about perfect IV common trash
+- When editing a route, make sure to enable other routes so you don't accidently cover duplicate areas
 
 ## Mon routes
 
 For optimizing mon routes I recommend the following workflow:
-- Use eventwatcher and use madmin to delete old spawnpoints. If you've not been using eventwatcher for the past ~year, delete all spawns and re-init. Whn running a new init, be generous with your fence and cover way more than what you intend to scan
-- Use this repo. Readme should have everything you need
-- When the route is in madmin, set the mon visual radius to 67, show DEFAULT spawnpoints and edit it. Make sure that you minimize overlap by deleting useless positions and covering them with nearby positions.
+- Install eventwatcher. If you've not been using eventwatcher for the past ~year, delete all spawns and re-init.
+- When running a new init, be generous with your fence and cover way more than what you intend to scan
+- Use madmin to delete old spawnpoints
+- Now calculate a base route using [this repo](https://github.com/ccev/faster-routes)
+- When the route is in madmin, set the mon visual radius to 67, show DEFAULT spawnpoints and edit it. Your goal will be to manually minimize overlap by deleting useless positions and moving others around.
 - You're also safe to ignore any geofence boundaries you previously set. Just try to cover as many spawnpoints as possible, even if they're slightly outside of your fence. If you see big clusters way outside of your fence, why not also use 1-2 positions to cover these?
 - You should try and aim for 30-40 routepoints per device for great DSTs. Up to 60 is also fine. Not more than 70-80.
 
