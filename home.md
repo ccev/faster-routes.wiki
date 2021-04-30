@@ -55,6 +55,16 @@ Unfortunately, MADmin is lacking a few features that would be cool for route opt
 - Only mon routes can be edited on the map. So if you want an optimized raid route, it's best to create a temp mon route, edit that and copy the coordinates into a raid area
 - Of course you can enable Spawnpoints, Stops and Gyms when editing your routes. Cellupdates also show whether or not a worker saw a nearby_cell mon in them before.
 
+# Understanding nearby_cell_mode for mon_mitm areas
+
+`nearby_cell_mode` can be set to True or False, by default it's False. It does 2 things:
+1. MAD's routcalc will be based on nearby cells, not spawns (useless for us - you should be creating your routes manually anyway)
+2. Usually, MAD will wait for nearby_pokemon instead of wild_pokemon
+
+The second point being very important here: Sometimes, especially for bigger jumps, Pogo waits a bit before sending you the mons around you, while forts and nearby_pokemon are already in the GMOs. If turned off and there's no wild Pokemon around the player, MAD will wait a useless minute or two before throwing a timeout and continuing.
+
+Are there points in your route that don't have encounters, just nearby pokemon or forts? Toggle nearby_cell_mode on. Else, toggle it off.
+
 # Route editing
 
 faster-routes readme has some info about editing routes already, that can be applied to other routes as well:
