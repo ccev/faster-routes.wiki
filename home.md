@@ -101,18 +101,40 @@ Here's the workflow I used:
 - When you're done, you can copy the coordinates from the area settings. You can then use Tabbomat's script to let the area run through ortools.
 - If you didn't run an init before, you might want to run a quick spawnpoint init for covered nearby_cell cells, so iv_mitm work well with them. 
 
+### My route
+
+There's another part to this route that didn't fit on the screenshot. Also, my devices are having a hiccup at the time of writing, so ignore that not all cells are green.
+
+![](https://media.discordapp.net/attachments/523253670700122144/837826670194458664/unknown.png)
+
 ## Nearby routes (for rural areas)
 
-I don't really recommend optimizing routes for nearby mons, but personally, they're good for me. I have a surplus of devices and live in a rural area. So this allows me to cover a huge area near me. I'm not 100% sure how many mons it gets me, but it's only a couple hundred per hour, maybe like 300-500.
+I don't really recommend optimizing routes for nearby mons, but personally, they're good for me. I have a surplus of devices and live pretty rural. So this allows me to cover a huge area near me. I'm not 100% sure how many mons it gets me, but it's only a couple hundred per hour, maybe like 300-500.
 
 Nearby optimized routes are very unique per area. Depending on your setup and priorities, you will have to think of good route setups yourself. My workflow looked like this:
-- I didn't want to run a spawnpoint init for the huge area, so What I first did was place a route so that it covers all L15 cell with possible spawns in them (with a 180m, nearby_cell range)
+- Again, I also didn't run an init here but let me tell you it's 1000% worth it. Editing the route got soooo much easier after I did an init
+- Of course, be generous with the init. Pogo likes to put a bunch of spawns on random fields where absolutely no one would expect them
 - Then I enabled Cellupdates, Stops and DEFAULT Spawns and set the Mon visual radius to 180m
 - I drew a route in a way where it covers all cells with nearby_cell mons in them. I sometimes changed the visual radius to 70m or 510m to optimize IV scans and nearby_stop scans.
-- Within this area, I had one small "resort"/tourist attraction. It has a good amount of Stops and Spawns. So I first placed a few positions so that it covers as many stops and nearby_cells as possible and then used a few extra positions to roughly cover some bigger clusters.
+- Within this area, I had one small "resort"/tourist destination thingy. It has a good amount of Stops and Spawns. So I first placed a few positions so that it covers as many stops and nearby_cells as possible and then used a few extra positions to roughly cover some bigger clusters.
+
+### My area
+
+#### The "resort"
 
 ![](https://media.discordapp.net/attachments/523253670700122144/836604608859602974/unknown.png?width=1325&height=748)
 (the worker begins from the south-west, visual radius is 70m). Most stops and spawns are along the coast, so I placed some positions on land to cover all stops and nearby_cells and then put some extra locations along the coast.
 
+#### More detailed part
+
 ![](https://media.discordapp.net/attachments/523253670700122144/836606227156828180/unknown.png?width=915&height=748)
 This is an area with just a few stops. I cover as many nearby_cells with 180m as possible
+
+#### The whole thing
+
+- It's hard to say how much area exactly I cover with this route, but just to give you a comparison: What you see on this screenshot is about ~250km².
+- I set the visual radius to 180m. That's what's covering nearby_cell mons. The green cells are what I would receive nearby_stop mons in
+- There's green cells on the screenshot not covered by the route, you can ignore that. But for comparison: The blue marked area is what I scan with 3 devices (180 routepoints)
+- The route has 52 points
+
+![](https://cdn.discordapp.com/attachments/523253670700122144/837831049996009522/unknown.png)
