@@ -134,7 +134,7 @@ This is an area with just a few stops. I cover as many nearby_cells with 180m as
 
 - It's hard to say how much area exactly I cover with this route, but just to give you a comparison: What you see on this screenshot is about ~250km².
 - I set the visual radius to 180m. That's what's covering nearby_cell mons. The green cells are what I would receive nearby_stop mons in
-- There's green cells on the screenshot not covered by the route, you can ignore that. But for comparison: The blue marked area is what I scan with 3 devices (180 routepoints)
+- There's green cells on the screenshot not covered by the route, you can ignore that. But for comparison: The blue marked area is what I scan with 3 devices (180 routepoints). And that's just the cells it's updating - the actual mon areas are way smaller
 - The route has 52 points
 
 ![](https://cdn.discordapp.com/attachments/523253670700122144/837831049996009522/unknown.png)
