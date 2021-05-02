@@ -1,7 +1,5 @@
 # Improving your MAD routes: A quick write up
 
-Spent the past 2 years improving your scanning setup, buying new atvs, building new racks and upgrading your servers. And now that everything *just works* you're bored and looking for new stuff to improve? Look no further 😎
-
 In this page I'm trying my best to organize all my knowledge about how scanning works and how to improve it, with the focus on optimizing your routes. It might sound overwhelming at first, but it's actually not that complicated. Just by running the [faster-routes script](https://github.com/ccev/faster-routes) you should already be able to easily shave off 20% off your Pokemon routes.
 
 ## 0. Enable do_nearby_scans in your MAD config
@@ -35,8 +33,9 @@ What you see in this picture is MADmin with Cellupdates enabled and a Mon route.
 ### nearby_pokemon
 
 I divide nearby_pokemon into 2 categories: nearby_stop and nearby_wild.
+- Each Level 15 cell can have a maximum of 6 nearby mons
 - If any Pokestop contained in the GMO has a Pokemon within ~50m of it, it's sent as a nearby_stop mon.
-- nearby_cell mons are sent if 2 conditions are met: That L15 cell is within 180m of your location AND there's not enough nearby_stop mons in that cell. I'm not sure about the nearby_stop limit, but I've seen cells with 2 stops sending nearby_cell mons, while cells with 1 stop didn't send any because of big cluster spawns near that stop.
+- If a cell has less than 6 nearby_stop mons AND there's more Pokemon in it that are within a 200m range, you'll receive these as nearby_cell mons
 
 Forts are sent within ~500m of your location. Below you can see a picture that visualized the different ranges.
 
@@ -118,6 +117,8 @@ There's another part to this route that didn't fit on the screenshot. Also, my d
 ![](https://media.discordapp.net/attachments/523253670700122144/837826670194458664/unknown.png)
 
 ## Nearby routes (for rural areas)
+
+Note that this part was written based on false information about nearby_cell mons. I'm working on a better version of the route and will update this part later
 
 I don't really recommend optimizing routes for nearby mons, but personally, they're good for me. I have a surplus of devices and live pretty rural. So this allows me to cover a huge area near me. I'm not 100% sure how many mons it gets me, but it's only a couple hundred per hour, maybe like 300-500.
 
