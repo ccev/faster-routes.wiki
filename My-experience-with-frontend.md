@@ -54,7 +54,7 @@ Depending on what you put in your message, different things will show up in push
 - Author and footer will never show in a notification
 - Avatar will show on Windows and Android, not on iOS
 - If there's content in the message, nothing of the embed will show up
-- If there's no content and a title or a description, they'll show up. If both are part of the embed, they'll both show up
+- If there's no content, the title and/or description show up
 - If there's neither content nor a title nor a description, the first field name + value will show
 - Markdown will work well on (newer versions of) Android, are wonky on Windows and do not work on iOS. Try to not use them
 - Do not use custom emotes or embedded `[links](http://link.com)` in parts that show in notifications. It's ugly.
