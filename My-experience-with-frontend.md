@@ -72,7 +72,7 @@ Put the mon icon at least in the avatar, so it shows up in notifications and you
 As mentioned earlier, reverse geocoding (coordinates -> address - i'll just call it geocoding) helps a lot to give a rough location estimate within the push notification. This is overlooked by sooo many people but saves sooo much time, since you don't have to click on every notification so see where the mon is located at.
 
 ### More than just an addressed
-An argument I often hear is that "no one knows the street names anyway", which might be true in bigger cities. Personally, I didn't know most street names in my town in 2016, but when we got our first scan notifications with addresses in, I quickly started to recognize a lot of names just from past notifications. And now, 5 years later 😳 I can basically get every mon without even opening the notification.
+An argument I often hear is that "no one knows the street names anyway", which might be true in bigger cities. Personally, I didn't know most street names in my town in 2016, but when we got our first scan notifications with addresses in, I quickly started to recognize a lot of names just from past notifications. And now, 5 years later 😳 I could basically go to every mon without even opening the notification.
 
 However, geocoding can include more than just the street name and number. My address format looks like this: `**Suburb** POI: Streetname, Streetnr, City`. We have like 10-15 suburbs that are all relatively small, so it's super easy to quickly know *if* you can get the mon, just by reading the suburb name. Thus, I placed it at the beginning in bold (The only exception I made to my no-markdown-emotes-links rule!).
 
@@ -83,4 +83,14 @@ Note that I made a middleman for my fancy geocoding, which I might share but pro
 ### Providers
 There are a bunch of different geocoding providers that will all produce varying qualities of results. This will also be different per-location. So do some research and find out what works best for your area.
 
-I live in Northern Germany and I found that nominatim delivers the best results, but will return empty strings for locations that aren't near roads (e.g. locations within parks, fields or squares). So I used mapbox as a "back-up" provider if nominatim fails. I found that mapbox's geocoding doesn't work super-well but for these kinds of location, it will return the closest road.
+I live in northern Germany and I found that nominatim delivers the best results, but will return empty strings for locations that aren't near roads (e.g. locations within parks, fields or squares). So I used mapbox as a "back-up" provider if nominatim fails. I found that mapbox's geocoding doesn't work super-well but for these kinds of location, it will return the closest road.
+
+## Static Maps
+
+Another big part of the notification: Static Maps. This used to be a struggle so set up, but with Flo's Tileserver, it's gotten super easy to set up. I spent a lot of time messing around with them, here's some tips I can give you:
+
+To play around with Static Maps, either use the the UI or this link: `url.com/staticmap?style=osm-bright&latitude=0&0&zoom=18&width=300&height=300&scale=1`
+
+- Playing with zoom, scale and width/height can give you different looking maps. Examples are in the image below. Personally, I like to use zoom=16 and scale=2 with a small (around 300px) resolution. It's a good combination of not showing big features while also not being too far zoomed out.
+
+![](https://media.discordapp.net/attachments/523253670700122144/845448482030092348/unknown.png?width=1440&height=576)
