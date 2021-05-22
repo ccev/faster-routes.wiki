@@ -44,7 +44,7 @@ A derp iconset I stole from Pokemon showdown. [Overview of the icons](https://pl
 
 ![](https://raw.githubusercontent.com/xxleevo/monicons/master/derpy/pokemon_icon_025_00.png)
 
-Unfortunately, just updated up to Gen4.
+Unfortunately, just updated up to Gen4. These icons were made by a guy called Flork. Gamepress then used them on their website for Apri Fool's day 2019.
 
 # Shuffle 
 
