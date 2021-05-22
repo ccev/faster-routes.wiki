@@ -101,3 +101,6 @@ To play around with Static Maps, either use the the UI or this link: `url.com/st
 - Keep map resolutions as small as possible for faster notifications and better cellular data usage for your users
 - Use my [tileserver-middleman](https://github.com/ccev/tileserver-middleman) to host staticmaps on Discord. Even if your notifications may end up taking a few seconds longer to come in, they'll feel more responsive because the Static Maps will load in quicker.
 - The middleman also has a feature to display Pokestops and Gyms. Super useful for when you're in-game and need some "marker" on where to go
+- Tileserver comes with 2 map styles: `klokantech-basic` and `osm-bright`. Most tools use klokantech-basic as default, but I don't like it. #osmbightgang
+  - If you really want to, you can also install more styles. I recommend using the UI for that. Check tileserver github and discord for instructions.
+- If you're using satellite styles, like [in my multimap template](https://gist.github.com/ccev/47b6de2a2f4578a06d14058f323ba0ba), keep in mind you can also use Google Satellite images for free. Since it may not be fully legal, you can go to the tileserver-announcements channel and scroll up a bit for instructions.
