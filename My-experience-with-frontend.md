@@ -89,7 +89,7 @@ I live in northern Germany and I found that nominatim delivers the best results,
 
 Another big part of the notification: Static Maps. This used to be a struggle so set up, but with Flo's Tileserver, it's gotten super easy to set up. I spent a lot of time messing around with them, here's some tips I can give you:
 
-To play around with Static Maps, either use the the UI or this link: `url.com/staticmap?style=osm-bright&latitude=0&0&zoom=18&width=300&height=300&scale=1`
+To play around with Static Maps, either use the the UI or this link: `url.com/staticmap?style=osm-bright&latitude=0&0&zoom=18&width=300&height=300&scale=1`. For help on the Tileserver you can join the [RDM Discord](https://discord.gg/srBwWzFZqx)
 
 - Playing with zoom, scale and width/height can give you different looking maps. Examples are in the image below.
   - Personally, I like to use zoom=16 and scale=2 with a small (around 300px) resolution. It's a good combination of not showing big features while also not being too far zoomed out.
