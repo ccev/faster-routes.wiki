@@ -91,6 +91,13 @@ Another big part of the notification: Static Maps. This used to be a struggle so
 
 To play around with Static Maps, either use the the UI or this link: `url.com/staticmap?style=osm-bright&latitude=0&0&zoom=18&width=300&height=300&scale=1`
 
-- Playing with zoom, scale and width/height can give you different looking maps. Examples are in the image below. Personally, I like to use zoom=16 and scale=2 with a small (around 300px) resolution. It's a good combination of not showing big features while also not being too far zoomed out.
+- Playing with zoom, scale and width/height can give you different looking maps. Examples are in the image below.
+  - Personally, I like to use zoom=16 and scale=2 with a small (around 300px) resolution. It's a good combination of not showing big features while also not being too far zoomed out.
+  - If you want to find values that you like, I recommend to settle on a resolution first and then find a cool scale/zoom
+  - Keep in mind you can use double values for zoom. E.g. `16.5` or `17.14` would also work for more fine-tuning
 
 ![](https://media.discordapp.net/attachments/523253670700122144/845448482030092348/unknown.png?width=1440&height=576)
+
+- Keep map resolutions as small as possible for faster notifications and better cellular data usage for your users
+- Use my [tileserver-middleman](https://github.com/ccev/tileserver-middleman) to host staticmaps on Discord. Even if your notifications may end up taking a few seconds longer to come in, they'll feel more responsive because the Static Maps will load in quicker.
+- The middleman also has a feature to display Pokestops and Gyms. Super useful for when you're in-game and need some "marker" on where to go
