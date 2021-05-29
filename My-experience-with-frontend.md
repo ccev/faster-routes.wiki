@@ -33,7 +33,7 @@ I'm sure you already know what embeds are. They allow a bunch of styling options
 
 
 #### Different embed parts
-To understand the different embed parts, go to the visualizer and look at the example. You can also look at the description for a more ..serious? description. Different things to note:
+To understand the different embed parts, go to the visualizer and look at the example. You can also look at the documenation for a more ..serious? description. Different things to note:
 
 - Author and title have the same styling. Differences:
   - Title is white by default, if you add an URL to the embed, it's colored blue
